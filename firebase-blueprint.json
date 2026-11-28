@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, settings, and overall progress metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student full name." },
+        "email": { "type": "string", "description": "Student email address." },
+        "studentClass": { "type": "string", "description": "Student class or grade." },
+        "schoolName": { "type": "string", "description": "Student school name." },
+        "photoUri": { "type": "string", "description": "Optional profile image URI." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study target in minutes." },
+        "totalStudyMinutes": { "type": "integer", "description": "Cumulative study time in minutes." },
+        "completedTasksCount": { "type": "integer", "description": "Total completed tasks count." },
+        "xpPoints": { "type": "integer", "description": "Total earned XP points." },
+        "streakDays": { "type": "integer", "description": "Consecutive active study days." },
+        "lastStudyDate": { "type": "string", "description": "YYYY-MM-DD of most recent study day." },
+        "unlockedBadges": { "type": "array", "description": "List of unlocked badge IDs." },
+        "darkModeEnabled": { "type": "boolean", "description": "User dark mode preference." },
+        "remindersEnabled": { "type": "boolean", "description": "Study reminders toggle." },
+        "profileCompleted": { "type": "boolean", "description": "Whether student onboarding profile was saved." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "studentClass",
+        "schoolName",
+        "dailyGoalMinutes",
+        "totalStudyMinutes",
+        "completedTasksCount",
+        "xpPoints",
+        "streakDays",
+        "lastStudyDate",
+        "unlockedBadges",
+        "darkModeEnabled",
+        "remindersEnabled",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public student XP and scholar level entry for the Game Zone leaderboard (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "studentClass": { "type": "string", "description": "Student grade or class label." },
+        "xpPoints": { "type": "integer", "description": "Total XP points." },
+        "level": { "type": "integer", "description": "Scholar level derived from XP." },
+        "gamesPlayed": { "type": "integer", "description": "Total educational games completed." },
+        "streakDays": { "type": "integer", "description": "Current study streak days." },
+        "publicVisible": { "type": "boolean", "description": "Visibility flag for leaderboard queries." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "studentClass",
+        "xpPoints",
+        "level",
+        "gamesPlayed",
+        "streakDays",
+        "publicVisible",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Subject-organized smart study note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "subject": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "colorIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "subject", "pinned", "colorIndex", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily or weekly study task with priority and deadline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "scope": { "type": "string", "enum": ["DAILY", "WEEKLY"] },
+        "dueDateMillis": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "priority", "scope", "dueDateMillis", "completed", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed Pomodoro or custom study timer session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["POMODORO", "CUSTOM", "BREAK"] },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "durationMinutes", "mode", "dateKey", "createdAt", "updatedAt"]
+    },
+    "SubjectGoal": {
+      "title": "SubjectGoal",
+      "description": "Daily subject-wise study time goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "targetMinutes": { "type": "integer" },
+        "completedMinutes": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "targetMinutes", "completedMinutes", "dateKey", "createdAt", "updatedAt"]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Educational Game Zone session score and XP record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gameType": { "type": "string", "enum": ["MATH", "SCIENCE", "BRAIN", "ENGLISH", "GK"] },
+        "difficulty": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "score": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gameType", "difficulty", "score", "xpEarned", "correctCount", "totalQuestions", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated student profile and progress metrics."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard rankings for Game Zone."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student's subject notes."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Student's daily and weekly tasks."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Student's logged study timer sessions."
+    },
+    "/users/{userId}/subjectGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SubjectGoal" },
+      "description": "Student's daily subject-wise goals."
+    },
+    "/users/{userId}/gameScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Student's Game Zone history and scores."
+    }
+  }
+}

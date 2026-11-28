@@ -1,0 +1,6 @@
+{
+  "name": "SHIKSHA HUB",
+  "description": "Premium student learning hub with study timer, smart notes, task manager, progress analytics, calculator, daily goals, and educational Game Zone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
